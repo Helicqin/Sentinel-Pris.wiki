@@ -60,7 +60,7 @@ def search_dialog_by_silence(self, interrupt=True):
     """
 ```
 
-7. 查询interrupt，返回字段信息： # TODO hold 先解决db
+7. 查询emotion，返回字段信息： # TODO hold 先解决db
 ```python
 def search_dialog_by_emotion(self, emotion="负向"):
     """返回有打断的对话信息
