@@ -38,7 +38,7 @@ def search_dialog_by_session_id(self, session_id):
 ```python
 def search_dialog_by_topic(self, topic):
     """topic : str
-    return : [{"dialog_id":str, "transcripts", str}]
+    return : [{"dialog_id":str, "transcripts", str, "topic": topic}]
     """
 ```
 
@@ -57,5 +57,84 @@ def search_dialog_by_silence(self, interrupt=True):
     """返回有打断的对话信息
     silence_total,silence_max : float  
     return : [{"dialog_id":str, "transcripts", str, "silence_total":float, "silence_max":float}]
+    """
+```
+
+7. 查询interrupt，返回字段信息： # TODO hold 先解决db
+```python
+def search_dialog_by_emotion(self, emotion="负向"):
+    """返回有打断的对话信息
+    emotion : 负向 str  
+    return : [{"dialog_id":str, "transcripts", str, "emotion":emotion}]
+    """
+```
+
+8. 查询text_analyzer的结果（注意可能有多个，数量不固定），返回字段信息： # TODO hold 先解决db
+```python
+# db 字段存储的格式为：{"辱骂": {具体匹配结果}}  如果某个分析器没有匹配到任何结果，那么db里面不会存储这个分析器
+def search_dialog_by_text_analyzer(self, text_analyzer="辱骂"):
+    """返回某个文本分析器的结果
+    text_analyzer : 文本分析器的名字 str  
+    return : [{"dialog_id":str, "transcripts", str, "text_analyzer":该文本分析器的字段结果}]
+    """
+```
+
+9. 查询话术分析器的结果，返回字段信息： # TODO hold 先解决db
+```python
+# db 会有一个字段conv_pattern_analyzer_flag来存储bool信息
+def search_dialog_by_conv_pattern_analyzer(self, conv_pattern_analyzer=bool):
+    """返回输出满足所有节点（True）或者有一个或多个不满足（False）的语音
+    conv_pattern_analyzer : bool
+    return : [{"dialog_id":str, "transcripts", str, "conv_pattern_analyzer":字段结果, "conv_pattern_analyzer_flag": bool}]
+    """
+```
+
+## 文本内容模糊搜索
+1. 单句话模糊搜索
+```python
+def search_dialog_by_text_1(self, sentence="", mode="fuzzy")
+    """
+    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    """
+```
+
+2. 单句话精准搜索
+```python
+def search_dialog_by_text_2(self, sentence="", mode="accurate")
+    """
+    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    """
+```
+
+3. 多句话模糊搜索（and,or）
+```python
+def search_dialog_by_text_3(self, sentence=[str], logic="and", mode="fuzzy")
+    """
+    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    sentence: [str]
+    logic:and, or
+    mode: fuzzy
+    """
+```
+
+4. 多句话精准搜索（and,or）
+```python
+def search_dialog_by_text_4(self, sentence=[str], logic="and", mode="accurate")
+    """
+    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    sentence: [str]
+    logic:and, or
+    mode: accurate
+    """
+```
+
+5. 逻辑搜索（and,or）  暂定，二期不一定上
+```python
+def search_dialog_by_text_4(self, sentence=[str], logic="and", mode="accurate")
+    """
+    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    sentence: [str]
+    logic:and, or
+    mode: accurate
     """
 ```
