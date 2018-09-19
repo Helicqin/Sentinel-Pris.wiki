@@ -55,8 +55,8 @@ def search_dialog_by_silence(self, silence_total=None, silence_max=None):
 ```python
 def search_dialog_by_silence(self, interrupt=True):
     """返回有打断的对话信息
-    silence_total,silence_max : float  
-    return : [{"dialog_id":str, "transcripts", str, "silence_total":float, "silence_max":float}]
+    interrupt : bool  
+    return : [{"dialog_id":str, "transcripts", str, "interrupt_status":float, "interruption": db字段内容}]
     """
 ```
 
