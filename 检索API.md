@@ -9,7 +9,7 @@ class ESSearch:
     def search_xxx(self, params):
         # 实现各种查询功能
 ```
-## 单字段查询
+## 单字段查询                      #DONE
 1. 查询dialog_id，返回所有字段信息：
 ```python
 def search_dialog_by_dialog_id(self, dialog_id):
@@ -18,7 +18,7 @@ def search_dialog_by_dialog_id(self, dialog_id):
     """
 ```
 
-2. 查询call_id，返回所有字段信息：
+2. 查询call_id，返回所有字段信息：           #DONE
 ```python
 def search_dialog_by_call_id(self, call_id):
     """call_id : str
@@ -26,7 +26,7 @@ def search_dialog_by_call_id(self, call_id):
     """
 ```
 
-3. 查询session_id，返回所有字段信息：
+3. 查询session_id，返回所有字段信息：               #DONE
 ```python
 def search_dialog_by_session_id(self, session_id):
     """session_id : str
@@ -34,7 +34,7 @@ def search_dialog_by_session_id(self, session_id):
     """
 ```
 
-4. 查询topic，返回字段信息：
+4. 查询topic，返回字段信息：                        #等待db
 ```python
 def search_dialog_by_topic(self, topic):
     """topic : str
@@ -42,7 +42,7 @@ def search_dialog_by_topic(self, topic):
     """
 ```
 
-5. 查询silence_total 和silence_max，返回字段信息：
+5. 查询silence_total 和silence_max，返回字段信息：              #等待db
 ```python
 def search_dialog_by_silence(self, silence_total=None, silence_max=None):
     """返回大于silence_total或者silence_max的信息
@@ -90,7 +90,7 @@ def search_dialog_by_conv_pattern_analyzer(self, conv_pattern_analyzer=bool):
 ```
 
 ## 文本内容模糊搜索
-1. 单句话模糊搜索
+1. 单句话模糊搜索                          #DONE
 ```python
 def search_dialog_by_text_1(self, sentence="", mode="fuzzy")
     """
@@ -98,7 +98,7 @@ def search_dialog_by_text_1(self, sentence="", mode="fuzzy")
     """
 ```
 
-2. 单句话精准搜索
+2. 单句话精准搜索                           #DONE
 ```python
 def search_dialog_by_text_2(self, sentence="", mode="accurate")
     """
