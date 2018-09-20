@@ -88,13 +88,21 @@ def search_dialog_by_conv_pattern_analyzer(self, conv_pattern_analyzer=bool):
     return : [{"dialog_id":str, "transcripts", str, "conv_pattern_analyzer":字段结果, "conv_pattern_analyzer_flag": bool}]
     """
 ```
+10.按时间范围查询，返回字段信息        #DONE
+    def search_dialog_by_time_range(timestart,timeend):
+        """
+        Description: 返回符合时间要求的索引内容
+        Params: timestart,timeend:<string>  例:'2018-09-15 01:01:01'
+        Return:  [{字段名:字段内容}]
+        """
+
 
 ## 文本内容模糊搜索
 1. 单句话模糊搜索                          #DONE
 ```python
 def search_dialog_by_text_1(self, sentence="", mode="fuzzy")
     """
-    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    返回模糊匹配到的对话以及高亮部分  
     """
 ```
 
@@ -102,26 +110,26 @@ def search_dialog_by_text_1(self, sentence="", mode="fuzzy")
 ```python
 def search_dialog_by_text_2(self, sentence="", mode="accurate")
     """
-    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    返回模糊匹配到的对话以及高亮部分  
     """
 ```
 
-3. 多句话模糊搜索（and,or）
+3. 多句话模糊搜索（and,or）             #DONE
 ```python
 def search_dialog_by_text_3(self, sentence=[str], logic="and", mode="fuzzy")
     """
-    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    返回模糊匹配到的对话以及高亮部分  
     sentence: [str]
     logic:and, or
     mode: fuzzy
     """
 ```
 
-4. 多句话精准搜索（and,or）
+4. 多句话精准搜索（and,or）           #DONE
 ```python
 def search_dialog_by_text_4(self, sentence=[str], logic="and", mode="accurate")
     """
-    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    返回模糊匹配到的对话以及高亮部分  
     sentence: [str]
     logic:and, or
     mode: accurate
@@ -132,7 +140,7 @@ def search_dialog_by_text_4(self, sentence=[str], logic="and", mode="accurate")
 ```python
 def search_dialog_by_text_4(self, sentence=[str], logic="and", mode="accurate")
     """
-    返回模糊匹配到的对话以及高亮部分  TODO 宗爱并不清楚高亮的情况，松岩要解释一下
+    返回模糊匹配到的对话以及高亮部分 
     sentence: [str]
     logic:and, or
     mode: accurate
