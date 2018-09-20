@@ -9,7 +9,7 @@ class ESSearch:
     def search_xxx(self, params):
         # 实现各种查询功能
 ```
-## 单字段查询                      #DONE
+## 单字段查询                      #等待db
 1. 查询dialog_id，返回所有字段信息：
 ```python
 def search_dialog_by_dialog_id(self, dialog_id):
