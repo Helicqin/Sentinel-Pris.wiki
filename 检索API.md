@@ -42,7 +42,7 @@ def search_dialog_by_topic(self, topic):
     """
 ```
 
-5. 查询silence_total 和silence_max，返回字段信息：              #等待db
+5. 查询silence_total 和silence_max，返回字段信息：             
 ```python
 def search_dialog_by_silence(self, silence_total=None, silence_max=None):
     """返回大于silence_total或者silence_max的信息
@@ -51,20 +51,20 @@ def search_dialog_by_silence(self, silence_total=None, silence_max=None):
     """
 ```
 
-6. 查询interrupt，返回字段信息： # TODO hold 先解决db
+6. 查询interrupt，返回字段信息：
 ```python
-def search_dialog_by_silence(self, interrupt=True):
+def search_dialog_by_silence(self, interruption_status=True):
     """返回有打断的对话信息
     interrupt : bool  
     return : [{"dialog_id":str, "transcripts", str, "interrupt_status":float, "interruption": db字段内容}]
     """
 ```
 
-7. 查询emotion，返回字段信息： # TODO hold 先解决db
+7. 查询emotion，返回字段信息： 
 ```python
-def search_dialog_by_emotion(self, emotion="负向"):
+def search_dialog_by_emotion(self, emotion=""):
     """返回有打断的对话信息
-    emotion : 负向 str  
+    emotion : ‘中性’，‘积极’，‘消极’ str  
     return : [{"dialog_id":str, "transcripts", str, "emotion":emotion}]
     """
 ```
